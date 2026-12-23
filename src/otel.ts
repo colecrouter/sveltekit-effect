@@ -9,7 +9,11 @@ export const TracingLive = OtelTracer.layerWithoutOtelTracer.pipe(
 	Layer.provide(Layer.sync(OtelTracer.OtelTracer, () => trace.getTracer("sveltekit-effect"))),
 );
 
-/** Capture parentage synchronously, including unsampled flags and trace state. */
+/**
+ * Attach Effect spans to the active OpenTelemetry operation or Kit's current span.
+ * The runtime calls this automatically before scheduling each program. When
+ * tracing is disabled the original program passes through unchanged.
+ */
 export function withSvelteKitTracing<A, E, R>(
 	program: Effect.Effect<A, E, R>,
 	event: Partial<Pick<RequestEvent, "tracing">>,

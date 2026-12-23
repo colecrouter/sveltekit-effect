@@ -12,10 +12,10 @@ Layers for the application's lifetime, and provide request Layers wherever you
 execute a program. Layers can come from server modules, hooks or typed locals;
 the application chooses how to compose them.
 
-`createIntegration()` provides a request hook, an Effect runner and retained
-Layer ownership. Install the hook around server work, then call `effect(program)`
-to await an Effect at any point in a handler. Use `effect.handler` when the whole
-callback returns an Effect, or `effect.for(event)` to bind execution explicitly.
+`RequestRuntime.make()` provides a request hook, an Effect runner and retained
+Layer ownership. Install the hook around server work, then call `Server.runPromise(program)`
+to await an Effect at any point in a handler. Use `Server.handler` when the whole
+callback returns an Effect, or `Server.for(event)` to bind execution explicitly.
 All three share the same lifecycle and dependency checks. Optional typed defaults
 save repeated provision of common services without hiding an unsatisfied
 requirement from TypeScript.
@@ -66,12 +66,12 @@ or newer, and other runtimes must provide that API.
 
 ```ts
 // src/lib/server/effect.ts (use your application's server alias)
-import { createIntegration } from "sveltekit-effect/server";
+import { RequestRuntime } from "sveltekit-effect/server";
 import { DatabasePoolLive } from "./database";
 
-export const integration = createIntegration();
+export const integration = RequestRuntime.make();
 export const DatabaseLive = integration.retain(DatabasePoolLive);
-export const effect = integration.effect.withDefaults(DatabaseLive);
+export const Server = integration.withDefaults(DatabaseLive);
 ```
 
 ```ts
@@ -89,15 +89,15 @@ must never become application dependencies. Default Layers also must be closed.
 ```ts
 // +page.server.ts
 import type { PageServerLoad } from "./$types";
-import { effect } from "$lib/server/effect";
-export const load = effect.handler(({ params }) =>
+import { Server } from "$lib/server/effect";
+export const load = Server.handler(({ params }) =>
 	getThing(params.id).pipe(Effect.map((thing) => ({ thing }))),
 ) satisfies PageServerLoad;
 
 // data.remote.ts
 export const getThingRemote = query(
 	IdSchema,
-	effect.handler((id) => getThing(id)),
+	Server.handler((id) => getThing(id)),
 );
 ```
 
@@ -111,15 +111,63 @@ On platforms without AsyncLocalStorage, capture before any await:
 import type { PageServerLoad } from "./$types";
 
 export const load: PageServerLoad = async (event) => {
-	const run = effect.for(event);
+	const { runPromise } = Server.for(event);
 	await somethingElse();
-	return { thing: await run(getThing(event.params.id)) };
+	return { thing: await runPromise(getThing(event.params.id)) };
 };
 ```
 
 `handler` captures at callback entry. Remote events share ownership through
 `locals`, not event-object identity. Calling outside an admitted request fails.
 `runRequest(event, callback)` is the lower-level boundary for hosts and tests.
+
+## Prerendering and browser code
+
+A prerendered server load can use the same request hook and executor. Kit runs
+the load during the build, so the build environment must supply its services.
+Only return public data suitable for static HTML. Build-time services and request
+context are never transferred to the browser.
+
+Keep the server entry point in server-only modules. Browser components can use
+Kit's generated remote clients and page data directly. Client-side Effect work
+needs its own lifetime independent of a server request.
+
+## Request context and handlers
+
+Use `Server.withRequestContext(event => Context.make(Identity, event.locals.auth))`
+to supply an existing value from middleware. Each execution reads the bound
+event synchronously, even when `for(event)` preceded authentication. Projections
+compose in order. Later values override earlier ones and defaults for the same
+key. Explicit provision inside the program takes precedence. Request context
+is unavailable during default or retained Layer construction. Keep resources
+that need finalizers in ordinary scoped Effects or Layers.
+
+Both `runPromise` and `handler` require a handled program error channel. Pipe
+through `Effect.result` to inspect expected failures after execution. Defects,
+interruption and default Layer acquisition failures can still reject the Promise.
+Await or return the Promise from each invocation. Detached work is interrupted
+when the request ends, and callers must handle its rejection.
+
+```ts
+export const getThing = query(
+	IdSchema,
+	Server.handler("getThing", function* (id) {
+		const things = yield* Things;
+		return yield* things
+			.get(id)
+			.pipe(Effect.catchTag("Missing", () => Effect.sync(() => error(404, "Thing not found"))));
+	}),
+);
+```
+
+Handlers accept an Effect-returning callback or a generator, optionally preceded
+by a span name. With Kit tracing enabled, a named handler opens one host span
+around execution. Redirects, validation issues and 4xx responses preserve Kit
+control flow without recording exceptions. Inner spans report their own exits.
+
+Existing `createIntegration()` consumers can keep the callable `effect` runner.
+To migrate, use `RequestRuntime.make()`, call `withDefaults` on the runtime
+directly, and replace `effect(program)` with `program.pipe(Server.runPromise)`.
 
 ## Building and supplying Layers
 
@@ -162,7 +210,7 @@ export const ThingsLive = integration.retain(
 export const ReportsLive = integration.retain(
 	ReportsServiceLive.pipe(Layer.provide(DatabasePoolLive)),
 );
-export const effect = integration.effect.withDefaults(Layer.merge(ThingsLive, ReportsLive));
+export const Server = integration.withDefaults(Layer.merge(ThingsLive, ReportsLive));
 ```
 
 Request services remain explicit. For example, a hook can construct a session
@@ -186,12 +234,12 @@ export const handle = sequence(integration.handle, async ({ event, resolve }) =>
 // +page.server.ts
 import type { PageServerLoad } from "./$types";
 import { Effect } from "effect";
-import { effect } from "$lib/server/effect";
+import { Server } from "$lib/server/effect";
 import { getAccount } from "$lib/server/accounts";
 
 export const load: PageServerLoad = async (event) => {
-	const run = effect.for(event);
-	const account = await run(getAccount().pipe(Effect.provide(event.locals.sessionLayer)));
+	const { runPromise } = Server.for(event);
+	const account = await runPromise(getAccount().pipe(Effect.provide(event.locals.sessionLayer)));
 	return { account };
 };
 ```
@@ -220,12 +268,12 @@ Register HMR cleanup in the server module that creates the integration:
 ```ts
 // src/lib/server/effect.ts
 import { registerDevelopmentLifecycle } from "sveltekit-effect/dev";
-import { createIntegration } from "sveltekit-effect/server";
+import { RequestRuntime } from "sveltekit-effect/server";
 import { DatabasePoolLive } from "./database";
 
-export const integration = createIntegration();
+export const integration = RequestRuntime.make();
 export const DatabaseLive = integration.retain(DatabasePoolLive);
-export const effect = integration.effect.withDefaults(DatabaseLive);
+export const Server = integration.withDefaults(DatabaseLive);
 
 // Replacing this module drains the old generation and releases retained services.
 registerDevelopmentLifecycle(import.meta.hot, integration);
@@ -268,7 +316,7 @@ falling back to SvelteKit's current span. Sampling flags and trace state are
 preserved. Use ordinary `Effect.withSpan` to name operations. The package installs
 no SDK or exporter and creates no automatic operation span.
 
-`createIntegration({ decorate })` accepts a requirement-preserving Effect
+`RequestRuntime.make({ decorate })` accepts a requirement-preserving Effect
 transformation for application logging context or other execution policies.
 `sveltekit-effect/otel` exports `TracingLive` for explicitly instrumented work
 outside requests. Expected failures should be handled before running the program;
@@ -288,8 +336,8 @@ lint and TypeScript through the existing type-aware Vite+ configuration; the
 ## Compatibility fixtures
 
 The `fixtures/kit2` and `fixtures/kit3` apps validate generated route types,
-whole-handler Effects, SSR and remote HTTP calls. Install each fixture with
-`vp install`, then run `vp run test:fixtures` from this repository. Their pinned
+whole-handler Effects, prerendered HTML, SSR and remote HTTP calls. Build the package with `vp run build` first. Install each fixture with
+`vp install` (use `--force` to refresh a previous local package copy), then run `vp run test:fixtures` from this repository. Their pinned
 pnpm configuration ensures Kit and Vite+ share one Vite runtime.
 
 For a local consumer, build and pack this package with `vp run build` and

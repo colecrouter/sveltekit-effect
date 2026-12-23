@@ -1,6 +1,6 @@
 /** Compile-time contract checks are never executed as runtime regression tests. */
 import { Context, Effect, Layer } from "effect";
-import { createIntegration } from "../src/server.js";
+import { createIntegration, RequestRuntime } from "../src/server.js";
 class Database extends Context.Service<Database, string>()("types/Database") {}
 class Auth extends Context.Service<Auth, string>()("types/Auth") {}
 const integration = createIntegration();
@@ -37,3 +37,46 @@ export const typeProof = { port, token, existing };
 const optional = privateEnv((): { TOKEN?: string } => ({}));
 const optionalToken: Redacted.Redacted<string> | undefined = optional.TOKEN;
 export const optionalTypeProof = optionalToken;
+
+import { query, command, form } from "$app/server";
+import { invalid } from "@sveltejs/kit";
+import { Schema } from "effect";
+
+export function verifyRequestRuntime() {
+	const server = RequestRuntime.make().withRequestContext(() => Context.make(Auth, "user"));
+	const input = Schema.toStandardSchemaV1(Schema.Struct({ id: Schema.String }));
+	// The framework supplies the input and field types through either callback style.
+	const read = query(
+		input,
+		server.handler(({ id }) => Effect.succeed(id.length)),
+	);
+	const save = form(
+		input,
+		server.handler("save", function* ({ id }, issue) {
+			if (!id) invalid(issue.id("Required"));
+			return (yield* Auth) + id;
+		}),
+	);
+	const write = command(
+		input,
+		server.handler("write", ({ id }) => Effect.succeed(id.length)),
+	);
+	const current = query(
+		server.handler(function* () {
+			return yield* Auth;
+		}),
+	);
+	const length: Promise<number> = Effect.succeed(1).pipe(server.runPromise);
+	// @ts-expect-error A typed failure must be translated or captured before execution.
+	// @effect-diagnostics-next-line missingEffectError:off
+	void server.runPromise(Effect.fail("unhandled"));
+	// @ts-expect-error Generators follow the same failure policy.
+	// @effect-diagnostics-next-line missingEffectError:off
+	server.handler("bad", function* () {
+		return yield* Effect.fail("unhandled");
+	});
+	// @ts-expect-error Context supplies Auth only.
+	// @effect-diagnostics-next-line missingEffectContext:off
+	server.handler(() => Effect.service(Database));
+	return { read, save, write, current, length };
+}

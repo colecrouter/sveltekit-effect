@@ -1,7 +1,10 @@
 /** Bridge raw environment strings without replacing Kit 3's typed configuration. */
 import { ConfigProvider, Layer, Redacted } from "effect";
 
-/** Produce a native provider for consumers that parse configuration outside Effects. */
+/**
+ * Read raw environment strings immediately, omitting undefined entries.
+ * Use {@link configLayer} when private values become available only at startup.
+ */
 export function configProvider(read: () => Record<string, string | undefined>) {
 	return ConfigProvider.fromEnv({
 		env: Object.fromEntries(
@@ -10,7 +13,10 @@ export function configProvider(read: () => Record<string, string | undefined>) {
 	});
 }
 
-/** Read raw values at acquisition; parsed Kit configuration should use a typed service. */
+/**
+ * Defer reading raw environment strings until Layer acquisition.
+ * Retaining this Layer fixes its values for the lifetime of the runtime.
+ */
 export function configLayer(read: () => Record<string, string | undefined>) {
 	return Layer.suspend(() => ConfigProvider.layer(configProvider(read)));
 }
@@ -26,7 +32,11 @@ export type PrivateEnvironment<T extends Record<string, unknown>> = {
 		: never;
 };
 
-/** Adapt a private source without re-parsing Kit 3 values or copying its env schema. */
+/**
+ * Read a private environment snapshot and redact each defined value.
+ * Parsed Kit values keep their original types. Existing redactions pass through
+ * unchanged. Call only from server code and keep secrets out of page data.
+ */
 export function privateEnv<T extends Record<string, unknown>>(
 	read: () => T,
 ): PrivateEnvironment<T> {

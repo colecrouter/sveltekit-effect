@@ -1,3 +1,7 @@
 import { query } from "$app/server";
-import { effect, read } from "../../effect.server";
-export const remoteThing = query(effect.handler(() => read));
+import { Server, read } from "../../effect.server";
+export const remoteThing = query(
+	Server.handler("remoteThing", function* () {
+		return yield* read;
+	}),
+);

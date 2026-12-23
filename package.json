@@ -1,6 +1,6 @@
 {
 	"name": "sveltekit-effect",
-	"version": "0.2.2",
+	"version": "0.3.0",
 	"description": "Explicit Effect provision and owned execution for SvelteKit server requests.",
 	"homepage": "https://github.com/colecrouter/sveltekit-effect#readme",
 	"bugs": {

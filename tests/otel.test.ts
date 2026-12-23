@@ -1,5 +1,13 @@
+import { error, invalid, redirect } from "@sveltejs/kit";
 import * as OtelTracer from "@effect/opentelemetry/OtelTracer";
-import { context, createTraceState, ROOT_CONTEXT, trace, TraceFlags } from "@opentelemetry/api";
+import {
+	context,
+	createTraceState,
+	ROOT_CONTEXT,
+	SpanStatusCode,
+	trace,
+	TraceFlags,
+} from "@opentelemetry/api";
 import { InMemorySpanExporter, SimpleSpanProcessor } from "@opentelemetry/sdk-trace-base";
 import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node";
 import { Effect } from "effect";
@@ -10,7 +18,7 @@ vi.mock("$app/server", () => ({
 		throw new Error("Use the event-bound runner in this test");
 	},
 }));
-import { createIntegration } from "../src/server.js";
+import { createIntegration, RequestRuntime } from "../src/server.js";
 
 const exporter = new InMemorySpanExporter();
 const provider = new NodeTracerProvider({ spanProcessors: [new SimpleSpanProcessor(exporter)] });
@@ -166,3 +174,61 @@ it("falls back to Kit when the ambient span has an invalid context", async () =>
 		await integration.dispose();
 	}
 });
+
+it("joins a named generator to Kit and parents asynchronous Effect work beneath it", async () => {
+	const owner = RequestRuntime.make();
+	const parent = tracer.startSpan("kit.load");
+	const event = eventFor(parent);
+	await owner.runRequest(event, async () => {
+		const read = owner.for(event).handler("read", function* () {
+			yield* Effect.yieldNow;
+			return yield* Effect.succeed(42).pipe(Effect.withSpan("domain"));
+		});
+		expect(await read()).toBe(42);
+	});
+	parent.end();
+	await owner.dispose();
+	await provider.forceFlush();
+	const spans = exporter.getFinishedSpans();
+	const read = spans.find((s) => s.name === "read")!;
+	expect(read.parentSpanContext?.spanId).toBe(parent.spanContext().spanId);
+	expect(spans.find((s) => s.name === "domain")?.parentSpanContext?.spanId).toBe(
+		read.spanContext().spanId,
+	);
+});
+
+it.each([
+	["invalid", () => invalid("issue"), false],
+	["redirect", () => redirect(303, "/login"), false],
+	["missing", () => error(404, "missing"), false],
+	[
+		"defect",
+		() => {
+			throw new Error("unexpected");
+		},
+		true,
+	],
+] as const)(
+	"preserves %s control flow and classifies the host span",
+	async (name, raise, unexpected) => {
+		const owner = RequestRuntime.make();
+		const parent = tracer.startSpan("kit.remote");
+		const event = eventFor(parent);
+		let failure: unknown;
+		try {
+			raise();
+		} catch (caught) {
+			failure = caught;
+		}
+		await owner.runRequest(event, async () => {
+			const call = owner.for(event).handler(name, () => Effect.die(failure));
+			await expect(call()).rejects.toBe(failure);
+		});
+		parent.end();
+		await owner.dispose();
+		await provider.forceFlush();
+		const span = exporter.getFinishedSpans().find((s) => s.name === name)!;
+		expect(span.status.code).toBe(unexpected ? SpanStatusCode.ERROR : SpanStatusCode.UNSET);
+		expect(span.events).toHaveLength(unexpected ? 1 : 0);
+	},
+);

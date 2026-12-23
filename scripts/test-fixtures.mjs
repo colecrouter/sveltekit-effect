@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
@@ -18,6 +18,11 @@ for (const name of ["kit2", "kit3"]) {
 	const cwd = `${root}/fixtures/${name}`;
 	await command(["run", "check"], cwd);
 	await command(["run", "build"], cwd);
+
+	// Inspect the emitted HTML directly so a fallback to live SSR cannot
+	// accidentally satisfy the prerender check.
+	const page = await readFile(`${cwd}/build/prerendered/static-proof.html`, "utf8");
+	assert.ok(page.includes("static-proof:retained"), `${name} did not prerender the service value`);
 
 	// Read the generated remote identity instead of assuming SvelteKit's hash algorithm.
 	const files = await readdir(`${cwd}/build/server`, { recursive: true });
@@ -67,7 +72,7 @@ for (const name of ["kit2", "kit3"]) {
 		const remote = await fetch(`${origin}/_app/remote/${remoteHash}/remoteThing`);
 		assert.equal(remote.status, 200);
 		assert.ok((await remote.text()).includes("retained"));
-		console.log(`${name}: generated types, production SSR and remote HTTP passed`);
+		console.log(`${name}: generated types, prerendering, production SSR and remote HTTP passed`);
 	} finally {
 		server.kill("SIGTERM");
 		// Force cleanup if graceful shutdown unexpectedly stalls.
