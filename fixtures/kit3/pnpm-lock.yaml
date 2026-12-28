@@ -170,24 +170,24 @@ importers:
   .:
     dependencies:
       '@effect/opentelemetry':
-        specifier: 4.0.0
-        version: 4.0.0(@opentelemetry/api@1.9.0)(@opentelemetry/resources@2.12.0(@opentelemetry/api@1.9.0))(@opentelemetry/semantic-conventions@1.43.0)(effect@4.0.0)
+        specifier: 4.2.2
+        version: 4.2.2(@opentelemetry/api@1.10.0)(@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.43.0)(effect@4.2.2)
       '@opentelemetry/api':
-        specifier: 1.9.0
-        version: 1.9.0
+        specifier: 1.10.0
+        version: 1.10.0
       effect:
-        specifier: 4.0.0
-        version: 4.0.0
+        specifier: 4.2.2
+        version: 4.2.2
       sveltekit-effect:
         specifier: file:../..
-        version: file:../..(@effect/opentelemetry@4.0.0(@opentelemetry/api@1.9.0)(@opentelemetry/resources@2.12.0(@opentelemetry/api@1.9.0))(@opentelemetry/semantic-conventions@1.43.0)(effect@4.0.0))(@opentelemetry/api@1.9.0)(@sveltejs/kit@3.0.1(@opentelemetry/api@1.9.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(effect@4.0.0)
+        version: file:../..(@effect/opentelemetry@4.2.2(@opentelemetry/api@1.10.0)(@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.43.0)(effect@4.2.2))(@opentelemetry/api@1.10.0)(@sveltejs/kit@3.0.1(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(effect@4.2.2)
     devDependencies:
       '@sveltejs/adapter-node':
         specifier: ^6.0.0
-        version: 6.0.0(@sveltejs/kit@3.0.1(@opentelemetry/api@1.9.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))
+        version: 6.0.0(@sveltejs/kit@3.0.1(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))
       '@sveltejs/kit':
         specifier: 3.0.1
-        version: 3.0.1(@opentelemetry/api@1.9.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3)
+        version: 3.0.1(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3)
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.1.2
         version: 7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3)
@@ -202,7 +202,7 @@ importers:
         version: 6.0.3
       vite-plus:
         specifier: 1.0.0
-        version: 1.0.0(@opentelemetry/api@1.9.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3)
+        version: 1.0.0(@opentelemetry/api@1.10.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3)
 
 packages:
 
@@ -221,24 +221,19 @@ packages:
   '@blazediff/core@1.10.0':
     resolution: {integrity: sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ==}
 
-  '@effect/opentelemetry@4.0.0':
-    resolution: {integrity: sha512-vXVhqlcADHtmKlw2gIqRRlXFve4ms4JJ5ykAqzNe37QQ/5N5A5gJ9VOXkMBORHZC5O4gdHZwxhAzGZb0zvFf/Q==}
-    engines: {node: '>=18.0.0'}
+  '@effect/opentelemetry@4.2.2':
+    resolution: {integrity: sha512-sF18kfGI5xW5gsLW4Q/344crI9+hlHVdfLQGrlMgLIPCtZW17Rc/iMHem1ubwJZeHsXDkJJsVLipZeVqwmU1ag==}
+    engines: {node: '>=22.19.0'}
     peerDependencies:
-      '@opentelemetry/api': '>=1.9.0 <2.0.0'
-      '@opentelemetry/api-logs': '>=0.203.0 <0.300.0'
-      '@opentelemetry/resources': '>=2.0.0 <3.0.0'
-      '@opentelemetry/sdk-logs': '>=0.203.0 <0.300.0'
-      '@opentelemetry/sdk-metrics': '>=2.0.0 <3.0.0'
-      '@opentelemetry/sdk-trace-base': '>=2.0.0 <3.0.0'
-      '@opentelemetry/sdk-trace-node': '>=2.0.0 <3.0.0'
-      '@opentelemetry/sdk-trace-web': '>=2.0.0 <3.0.0'
+      '@opentelemetry/api': '>=1.10.0 <2.0.0'
+      '@opentelemetry/resources': '>=3.0.0 <4.0.0'
+      '@opentelemetry/sdk-logs': '>=3.0.0 <4.0.0'
+      '@opentelemetry/sdk-metrics': '>=3.0.0 <4.0.0'
+      '@opentelemetry/sdk-trace': '>=3.0.0 <4.0.0'
       '@opentelemetry/semantic-conventions': '>=1.33.0 <2.0.0'
-      effect: ^4.0.0
+      effect: ^4.2.2
     peerDependenciesMeta:
       '@opentelemetry/api':
-        optional: true
-      '@opentelemetry/api-logs':
         optional: true
       '@opentelemetry/resources':
         optional: true
@@ -246,11 +241,7 @@ packages:
         optional: true
       '@opentelemetry/sdk-metrics':
         optional: true
-      '@opentelemetry/sdk-trace-base':
-        optional: true
-      '@opentelemetry/sdk-trace-node':
-        optional: true
-      '@opentelemetry/sdk-trace-web':
+      '@opentelemetry/sdk-trace':
         optional: true
 
   '@jridgewell/gen-mapping@0.3.13':
@@ -269,21 +260,21 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@opentelemetry/api@1.9.0':
-    resolution: {integrity: sha512-3giAOQvZiH5F9bMlMiv8+GSPMeqg0dbaeo58/0SlA9sxSqZhnUtxzX9/2FzyhS9sWQf5S0GJE0AKBrFqjpeYcg==}
+  '@opentelemetry/api@1.10.0':
+    resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
     engines: {node: '>=8.0.0'}
 
-  '@opentelemetry/core@2.12.0':
-    resolution: {integrity: sha512-1HsSAuvT4/my0QrXWsyXFdWjKaPeCHsismKZgEEIb8NK13LP6DrMRlsUbvD/0F9mDWK3xDom9AMv3IscxgOnOQ==}
-    engines: {node: ^18.19.0 || >=20.6.0}
+  '@opentelemetry/core@3.2.0':
+    resolution: {integrity: sha512-Hh6syhhRVNkgHAnFbW8Hcw/To9OfPkPhJpM6YHLloVZA9qNpnhTozadMFZf0yk6rEea05vymb4zWHnZfYEi+Qg==}
+    engines: {node: '>=22.15.0'}
     peerDependencies:
-      '@opentelemetry/api': '>=1.0.0 <1.10.0'
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
 
-  '@opentelemetry/resources@2.12.0':
-    resolution: {integrity: sha512-+rSRoOdln6NhXTVcBdHSlZxJDNzwxadeweK2ltZO3tVtfp6aklABc06xclDk6ovRR+EiGgIcSbh/6NgjFhnb3A==}
-    engines: {node: ^18.19.0 || >=20.6.0}
+  '@opentelemetry/resources@3.2.0':
+    resolution: {integrity: sha512-eMWIdtAd3Yu41Tk+a4dUJT8lq9jkfNZcvDPyml2cuwKDUUNUdlHeuGwX/TnEH7dxpfagHgideFrLK2D0ly+rEg==}
+    engines: {node: '>=22.15.0'}
     peerDependencies:
-      '@opentelemetry/api': '>=1.3.0 <1.10.0'
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
 
   '@opentelemetry/semantic-conventions@1.43.0':
     resolution: {integrity: sha512-eSYWTm620tTk45EKSedaUL8MFYI8hW164hIXsgIHyxu3VobUB3fFCu5t0hQby6OoWRPsG1KkKUG2M5UadiLiVg==}
@@ -1010,8 +1001,8 @@ packages:
   dom-accessibility-api@0.5.16:
     resolution: {integrity: sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==}
 
-  effect@4.0.0:
-    resolution: {integrity: sha512-ooc1TG5t+FfzgYnFz2ff6BBKyZ7EwBRVXC7c4RhQUAD6/TZ2gTXXMeb4WX7a19ozQo4J73/QW+S00YAIresoMQ==}
+  effect@4.2.2:
+    resolution: {integrity: sha512-iYBilUlMJY+NaRfUTB9XmljxG4Dm/q7NDTo6CP5qocYvB91+3XzcFtJnVxKHqU09HZ509TxPtQegXad6Uqnrpg==}
 
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
@@ -1260,10 +1251,10 @@ packages:
     resolution: {directory: ../.., type: directory}
     engines: {node: '>=22'}
     peerDependencies:
-      '@effect/opentelemetry': '>=4.0.0 <4.2.0'
-      '@opentelemetry/api': '>=1.9.0 <2'
+      '@effect/opentelemetry': '>=4.2.0 <4.3.0'
+      '@opentelemetry/api': '>=1.10.0 <2'
       '@sveltejs/kit': '>=2.66.0 <4'
-      effect: '>=4.0.0 <4.2.0'
+      effect: '>=4.2.0 <4.3.0'
 
   tinybench@6.1.4:
     resolution: {integrity: sha512-9APumHG7r4yOk4X4WlkmE71aZcv1gvin1czO3OQ1U9iJcFA5Ja/ygyb0vPOVHTthFozUYs8CLoLUlM8grb2lTQ==}
@@ -1394,13 +1385,13 @@ snapshots:
 
   '@blazediff/core@1.10.0': {}
 
-  '@effect/opentelemetry@4.0.0(@opentelemetry/api@1.9.0)(@opentelemetry/resources@2.12.0(@opentelemetry/api@1.9.0))(@opentelemetry/semantic-conventions@1.43.0)(effect@4.0.0)':
+  '@effect/opentelemetry@4.2.2(@opentelemetry/api@1.10.0)(@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.43.0)(effect@4.2.2)':
     dependencies:
       '@opentelemetry/semantic-conventions': 1.43.0
-      effect: 4.0.0
+      effect: 4.2.2
     optionalDependencies:
-      '@opentelemetry/api': 1.9.0
-      '@opentelemetry/resources': 2.12.0(@opentelemetry/api@1.9.0)
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/resources': 3.2.0(@opentelemetry/api@1.10.0)
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -1421,17 +1412,17 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@opentelemetry/api@1.9.0': {}
+  '@opentelemetry/api@1.10.0': {}
 
-  '@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.0)':
+  '@opentelemetry/core@3.2.0(@opentelemetry/api@1.10.0)':
     dependencies:
-      '@opentelemetry/api': 1.9.0
+      '@opentelemetry/api': 1.10.0
       '@opentelemetry/semantic-conventions': 1.43.0
 
-  '@opentelemetry/resources@2.12.0(@opentelemetry/api@1.9.0)':
+  '@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0)':
     dependencies:
-      '@opentelemetry/api': 1.9.0
-      '@opentelemetry/core': 2.12.0(@opentelemetry/api@1.9.0)
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.2.0(@opentelemetry/api@1.10.0)
       '@opentelemetry/semantic-conventions': 1.43.0
 
   '@opentelemetry/semantic-conventions@1.43.0': {}
@@ -1584,11 +1575,11 @@ snapshots:
     dependencies:
       acorn: 8.19.0
 
-  '@sveltejs/adapter-node@6.0.0(@sveltejs/kit@3.0.1(@opentelemetry/api@1.9.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))':
+  '@sveltejs/adapter-node@6.0.0(@sveltejs/kit@3.0.1(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))':
     dependencies:
-      '@sveltejs/kit': 3.0.1(@opentelemetry/api@1.9.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3)
+      '@sveltejs/kit': 3.0.1(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3)
 
-  '@sveltejs/kit@3.0.1(@opentelemetry/api@1.9.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3)':
+  '@sveltejs/kit@3.0.1(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3)':
     dependencies:
       '@rolldown/pluginutils': 1.0.1
       '@standard-schema/spec': 1.1.0
@@ -1602,7 +1593,7 @@ snapshots:
       svelte: 5.57.2
       vite: '@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3)'
     optionalDependencies:
-      '@opentelemetry/api': 1.9.0
+      '@opentelemetry/api': 1.10.0
       typescript: 6.0.3
 
   '@sveltejs/load-config@0.2.3': {}
@@ -1665,7 +1656,7 @@ snapshots:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.7(@testing-library/dom@10.4.2)
       '@vitest/browser': 5.0.1(typescript@6.0.3)(vitest@5.0.1)
-      vitest: 5.0.1(@opentelemetry/api@1.9.0)(@vitest/browser-preview@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(typescript@6.0.3)
+      vitest: 5.0.1(@opentelemetry/api@1.10.0)(@vitest/browser-preview@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(typescript@6.0.3)
     transitivePeerDependencies:
       - '@arethetypeswrong/core'
       - '@types/node'
@@ -1698,7 +1689,7 @@ snapshots:
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.0.1(@opentelemetry/api@1.9.0)(@vitest/browser-preview@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(typescript@6.0.3)
+      vitest: 5.0.1(@opentelemetry/api@1.10.0)(@vitest/browser-preview@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(typescript@6.0.3)
       ws: 8.22.0
     transitivePeerDependencies:
       - '@arethetypeswrong/core'
@@ -1769,7 +1760,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.0.1(@opentelemetry/api@1.9.0)(@vitest/browser-preview@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(typescript@6.0.3)
+      vitest: 5.0.1(@opentelemetry/api@1.10.0)(@vitest/browser-preview@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(typescript@6.0.3)
 
   '@vitest/utils@5.0.1':
     dependencies:
@@ -1933,7 +1924,7 @@ snapshots:
 
   dom-accessibility-api@0.5.16: {}
 
-  effect@4.0.0: {}
+  effect@4.2.2: {}
 
   es-module-lexer@2.3.2: {}
 
@@ -2035,7 +2026,7 @@ snapshots:
 
   obug@2.2.1: {}
 
-  oxfmt@0.70.0(svelte@5.57.2)(vite-plus@1.0.0(@opentelemetry/api@1.9.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3)):
+  oxfmt@0.70.0(svelte@5.57.2)(vite-plus@1.0.0(@opentelemetry/api@1.10.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3)):
     dependencies:
       tinypool: 2.1.2
     optionalDependencies:
@@ -2059,7 +2050,7 @@ snapshots:
       '@oxfmt/binding-win32-ia32-msvc': 0.70.0
       '@oxfmt/binding-win32-x64-msvc': 0.70.0
       svelte: 5.57.2
-      vite-plus: 1.0.0(@opentelemetry/api@1.9.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3)
+      vite-plus: 1.0.0(@opentelemetry/api@1.10.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3)
 
   oxlint-tsgolint@7.0.2003:
     optionalDependencies:
@@ -2070,7 +2061,7 @@ snapshots:
       '@oxlint-tsgolint/win32-arm64': 7.0.2003
       '@oxlint-tsgolint/win32-x64': 7.0.2003
 
-  oxlint@1.85.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.0.0(@opentelemetry/api@1.9.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3)):
+  oxlint@1.85.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.0.0(@opentelemetry/api@1.10.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3)):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.85.0
       '@oxlint/binding-android-arm64': 1.85.0
@@ -2092,7 +2083,7 @@ snapshots:
       '@oxlint/binding-win32-ia32-msvc': 1.85.0
       '@oxlint/binding-win32-x64-msvc': 1.85.0
       oxlint-tsgolint: 7.0.2003
-      vite-plus: 1.0.0(@opentelemetry/api@1.9.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3)
+      vite-plus: 1.0.0(@opentelemetry/api@1.10.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3)
 
   pathe@2.0.3: {}
 
@@ -2169,14 +2160,14 @@ snapshots:
     transitivePeerDependencies:
       - '@typescript-eslint/types'
 
-  sveltekit-effect@file:../..(@effect/opentelemetry@4.0.0(@opentelemetry/api@1.9.0)(@opentelemetry/resources@2.12.0(@opentelemetry/api@1.9.0))(@opentelemetry/semantic-conventions@1.43.0)(effect@4.0.0))(@opentelemetry/api@1.9.0)(@sveltejs/kit@3.0.1(@opentelemetry/api@1.9.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(effect@4.0.0):
+  sveltekit-effect@file:../..(@effect/opentelemetry@4.2.2(@opentelemetry/api@1.10.0)(@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.43.0)(effect@4.2.2))(@opentelemetry/api@1.10.0)(@sveltejs/kit@3.0.1(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(effect@4.2.2):
     dependencies:
-      '@effect/opentelemetry': 4.0.0(@opentelemetry/api@1.9.0)(@opentelemetry/resources@2.12.0(@opentelemetry/api@1.9.0))(@opentelemetry/semantic-conventions@1.43.0)(effect@4.0.0)
-      '@opentelemetry/api': 1.9.0
-      '@opentelemetry/resources': 2.12.0(@opentelemetry/api@1.9.0)
+      '@effect/opentelemetry': 4.2.2(@opentelemetry/api@1.10.0)(@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.43.0)(effect@4.2.2)
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/resources': 3.2.0(@opentelemetry/api@1.10.0)
       '@opentelemetry/semantic-conventions': 1.43.0
-      '@sveltejs/kit': 3.0.1(@opentelemetry/api@1.9.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3)
-      effect: 4.0.0
+      '@sveltejs/kit': 3.0.1(@opentelemetry/api@1.10.0)(@sveltejs/vite-plugin-svelte@7.3.1(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3))(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(svelte@5.57.2)(typescript@6.0.3)
+      effect: 4.2.2
 
   tinybench@6.1.4: {}
 
@@ -2195,7 +2186,7 @@ snapshots:
 
   typescript@6.0.3: {}
 
-  vite-plus@1.0.0(@opentelemetry/api@1.9.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3):
+  vite-plus@1.0.0(@opentelemetry/api@1.10.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3):
     dependencies:
       '@oxc-project/types': 0.151.0
       '@oxlint/plugins': 1.79.0
@@ -2206,11 +2197,11 @@ snapshots:
       '@vitest/snapshot': 5.0.1
       '@vitest/spy': 5.0.1
       '@vitest/utils': 5.0.1
-      oxfmt: 0.70.0(svelte@5.57.2)(vite-plus@1.0.0(@opentelemetry/api@1.9.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3))
-      oxlint: 1.85.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.0.0(@opentelemetry/api@1.9.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3))
+      oxfmt: 0.70.0(svelte@5.57.2)(vite-plus@1.0.0(@opentelemetry/api@1.10.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3))
+      oxlint: 1.85.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.0.0(@opentelemetry/api@1.10.0)(@vitest/ui@5.0.1)(svelte@5.57.2)(typescript@6.0.3))
       oxlint-tsgolint: 7.0.2003
       vite: '@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3)'
-      vitest: 5.0.1(@opentelemetry/api@1.9.0)(@vitest/browser-preview@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(typescript@6.0.3)
+      vitest: 5.0.1(@opentelemetry/api@1.10.0)(@vitest/browser-preview@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(typescript@6.0.3)
     optionalDependencies:
       '@voidzero-dev/vite-plus-darwin-arm64': 1.0.0
       '@voidzero-dev/vite-plus-darwin-x64': 1.0.0
@@ -2272,7 +2263,7 @@ snapshots:
       - unrun
       - yaml
 
-  vitest@5.0.1(@opentelemetry/api@1.9.0)(@vitest/browser-preview@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(typescript@6.0.3):
+  vitest@5.0.1(@opentelemetry/api@1.10.0)(@vitest/browser-preview@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3))(typescript@6.0.3):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.0.1(typescript@6.0.3)
@@ -2289,7 +2280,7 @@ snapshots:
       vite: '@voidzero-dev/vite-plus-core@1.0.0(typescript@6.0.3)'
       why-is-node-running: 2.3.0
     optionalDependencies:
-      '@opentelemetry/api': 1.9.0
+      '@opentelemetry/api': 1.10.0
       '@vitest/browser-preview': 5.0.1(typescript@6.0.3)(vitest@5.0.1)
       '@vitest/ui': 5.0.1(vitest@5.0.1)
     transitivePeerDependencies:

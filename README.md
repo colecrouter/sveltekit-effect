@@ -37,25 +37,20 @@ chooses its service graph, error-to-response handling, telemetry exporters and
 configuration sources. Effects remain ordinary Effects, and Layers remain
 ordinary Layers; no AST transform or custom Vite plugin is required.
 
-The supported Effect range is `>=4.0.0 <4.2.0`. Library compatibility is tested
-with Effect `4.0.0`, `4.0.7` and `4.1.2`, while SvelteKit integration fixtures use
-Effect `4.0.0` with SvelteKit `2.66.0` and `3.0.1`.
+Version 0.4 supports Effect and `@effect/opentelemetry` `>=4.2.0 <4.3.0` and
+requires OpenTelemetry API `>=1.10.0 <2`. For Effect 4.0 or 4.1, use
+`sveltekit-effect@0.3.0`.
 
-The OpenTelemetry integration is unstable under
-[Effect's stability policy](https://github.com/Effect-TS/effect/blob/effect%404.1.2/MIGRATION.md#unstable-module-system),
-which permits breaking changes in minor releases. Both `effect` and
-`@effect/opentelemetry` are peer dependencies with the range `>=4.0.0 <4.2.0`.
-Install matching versions of these two packages; the peer ranges alone do not
-ensure that their versions match. For example:
+Install matching versions of Effect and its OpenTelemetry adapter:
 
 ```sh
-npm install sveltekit-effect effect@4.1.2 @effect/opentelemetry@4.1.2 @opentelemetry/api@1.9.0
+npm install sveltekit-effect effect@4.2.2 @effect/opentelemetry@4.2.2 @opentelemetry/api@1.10.0
 ```
 
-`@opentelemetry/api` is also a peer dependency (`>=1.9.0 <2`) so the application
-owns its telemetry API. Development versions remain pinned for reproducible
-checks, and CI tests matching Effect/OpenTelemetry pairs at `4.0.0`, `4.0.7` and
-`4.1.2`. Widen the supported range only after checking each new minor release.
+[Effect's stability policy](https://github.com/Effect-TS/effect/blob/main/MIGRATION.md#unstable-module-system)
+allows breaking changes in minor releases of the unstable OpenTelemetry adapter.
+CI checks matching pairs at `4.2.0`, `4.2.1`, and `4.2.2`. The SvelteKit 2 and 3
+fixtures use `4.2.2`. Verify each new minor before widening the range.
 
 Execution is scoped to awaited server callbacks; streaming,
 live queries and detached background work are outside the current lifecycle.

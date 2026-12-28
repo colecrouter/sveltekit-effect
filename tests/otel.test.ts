@@ -8,8 +8,12 @@ import {
 	trace,
 	TraceFlags,
 } from "@opentelemetry/api";
-import { InMemorySpanExporter, SimpleSpanProcessor } from "@opentelemetry/sdk-trace-base";
-import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node";
+import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-hooks";
+import {
+	InMemorySpanExporter,
+	SimpleSpanProcessor,
+	TracerProvider,
+} from "@opentelemetry/sdk-trace";
 import { Effect } from "effect";
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vite-plus/test";
 
@@ -21,9 +25,12 @@ vi.mock("$app/server", () => ({
 import { createIntegration, RequestRuntime } from "../src/server.js";
 
 const exporter = new InMemorySpanExporter();
-const provider = new NodeTracerProvider({ spanProcessors: [new SimpleSpanProcessor(exporter)] });
+const provider = new TracerProvider({ spanProcessors: [new SimpleSpanProcessor({ exporter })] });
 const tracer = provider.getTracer("fixture-kit");
-beforeAll(() => provider.register());
+beforeAll(() => {
+	context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable());
+	trace.setGlobalTracerProvider(provider);
+});
 beforeEach(() => exporter.reset());
 afterAll(async () => {
 	await provider.shutdown();

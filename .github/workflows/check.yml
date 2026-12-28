@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        effect: ["4.0.0", "4.0.7", "4.1.2"]
+        effect: ["4.2.0", "4.2.1", "4.2.2"]
     steps:
       - uses: actions/checkout@v7
         with:
